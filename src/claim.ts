@@ -13,3 +13,21 @@ export function matches(owners: readonly string[], claimed: string): { matches: 
   }
   return { matches: owners[owners.length - 1] === claimed };
 }
+
+/** Last entry in the argument list. History is not walked. */
+export function lastOwner(owners: readonly string[]): string {
+  if (owners.length < 1 || owners.length > 12) throw new Error("pass 1 to 12 owners");
+  for (const owner of owners) {
+    if (!NAME.test(owner)) throw new Error(`${owner} is not an account`);
+  }
+  return owners[owners.length - 1];
+}
+
+/** Transfer hops implied by the list (length − 1). */
+export function hops(owners: readonly string[]): number {
+  if (owners.length < 1 || owners.length > 12) throw new Error("pass 1 to 12 owners");
+  for (const owner of owners) {
+    if (!NAME.test(owner)) throw new Error(`${owner} is not an account`);
+  }
+  return owners.length - 1;
+}
