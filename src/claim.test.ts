@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matches, lastOwner, hops } from "./claim";
+import { hops, isOriginalOwner, lastOwner, matches } from "./claim";
 
 describe("claimed owner", () => {
   it("matches only the last name", () => {
@@ -11,5 +11,7 @@ describe("claimed owner", () => {
     expect(lastOwner(["alice", "bob"])).toBe("bob");
     expect(hops(["alice", "bob"])).toBe(1);
     expect(hops(["alice"])).toBe(0);
+    expect(isOriginalOwner(["alice"])).toBe(true);
+    expect(isOriginalOwner(["alice", "bob"])).toBe(false);
   });
 });
