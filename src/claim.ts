@@ -31,3 +31,8 @@ export function hops(owners: readonly string[]): number {
   }
   return owners.length - 1;
 }
+
+/** True when the list has a single owner (no transfer hops). */
+export function isOriginalOwner(owners: readonly string[]): boolean {
+  return hops(owners) === 0;
+}
