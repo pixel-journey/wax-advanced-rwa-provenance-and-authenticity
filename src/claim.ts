@@ -41,3 +41,8 @@ export function isOriginalOwner(owners: readonly string[]): boolean {
 export function isClaimedOwner(owners: readonly string[], claimed: string): boolean {
   return matches(owners, claimed).matches;
 }
+
+/** True when the list implies at least one transfer hop. */
+export function hasTransfers(owners: readonly string[]): boolean {
+  return hops(owners) > 0;
+}
