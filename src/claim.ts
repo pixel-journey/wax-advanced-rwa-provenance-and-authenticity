@@ -36,3 +36,8 @@ export function hops(owners: readonly string[]): number {
 export function isOriginalOwner(owners: readonly string[]): boolean {
   return hops(owners) === 0;
 }
+
+/** True when claimed equals the last owner in the list. */
+export function isClaimedOwner(owners: readonly string[], claimed: string): boolean {
+  return matches(owners, claimed).matches;
+}
