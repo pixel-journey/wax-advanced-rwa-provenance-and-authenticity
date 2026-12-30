@@ -5,7 +5,7 @@
 
 bob matches a list that ends in bob. alice does not. History is not walked.
 
-The earlier README described a live product. This tree does not ship that.
+This repository is a **lab and educational example**: a pure, unit-tested rule that compares the last name in a list. It is not a live product and does not verify real-world provenance or authenticity.
 
 The course is [EDUCATION.md](./EDUCATION.md). A match is last-name equality. It is not a mint trail, not a camera, and not AtomicAssets v2 backing. `wax-rwa-provenance-genealogy-tree` counts hops and returns `{ ok: false }` instead of throwing.
 
